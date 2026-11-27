@@ -8,10 +8,20 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::redirect('/', '/map');
+Route::get('/', function () {
+    return Inertia::render('Landing/Index');
+})->name('home');
 
 Route::get('/map', [MapController::class, 'index'])->name('map');
 Route::get('/floors/{floor}/navigation', [MapController::class, 'navigation'])->name('floors.navigation');
+
+Route::get('/magang', function () {
+    return Inertia::render('Internship/Index');
+})->name('internship.index');
+
+Route::get('/magang/{slug}', function (string $slug) {
+    return Inertia::render('Internship/Show', ['slug' => $slug]);
+})->name('internship.show');
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
