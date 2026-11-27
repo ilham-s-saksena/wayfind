@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Ilustrasi motif budaya Dayak">
+    <rect width="800" height="450" fill="#102B55"/>
+    <g fill="none" stroke="#B7791F" stroke-width="2.5" opacity=".85">
+        <path d="M400 52 520 152 400 252 280 152Z"/>
+        <path d="M400 90 484 152 400 214 316 152Z"/>
+        <path d="M120 152 200 96l80 56-80 56z"/>
+        <path d="M680 152 600 96l-80 56 80 56z"/>
+        <path d="M400 296 480 372H320Z"/>
+        <path d="M240 398h320"/>
+    </g>
+    <g fill="#B7791F" opacity=".6">
+        <path d="M400 122l30 30-30 30-30-30z"/>
+        <path d="M200 126l26 26-26 26-26-26z"/>
+        <path d="M600 126l26 26-26 26-26-26z"/>
+    </g>
+    <g fill="#E8F1FB">
+        <circle cx="400" cy="152" r="9"/>
+        <circle cx="200" cy="152" r="6"/>
+        <circle cx="600" cy="152" r="6"/>
+        <circle cx="400" cy="324" r="6"/>
+    </g>
+    <g fill="#1473C9" opacity=".4">
+        <rect x="0" y="0" width="800" height="10"/>
+        <rect x="0" y="440" width="800" height="10"/>
+    </g>
+    <g stroke="#B7791F" stroke-width="2" opacity=".45" fill="none">
+        <path d="M0 96h88M712 96h88M0 392h96M704 392h96"/>
+    </g>
+</svg>

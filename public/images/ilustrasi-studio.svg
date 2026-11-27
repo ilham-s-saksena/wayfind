@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Ilustrasi studio siaran">
+    <rect width="800" height="450" fill="#0C254B"/>
+    <g fill="#153B70">
+        <rect x="60" y="60" width="300" height="180"/>
+        <rect x="420" y="60" width="320" height="112"/>
+        <rect x="420" y="196" width="320" height="112"/>
+        <rect x="60" y="264" width="300" height="126"/>
+    </g>
+    <g fill="#12BCEB" opacity=".55">
+        <rect x="92" y="100" width="236" height="100"/>
+    </g>
+    <g fill="#1473C9" opacity=".55">
+        <rect x="452" y="92" width="256" height="60"/>
+        <rect x="452" y="228" width="256" height="60"/>
+    </g>
+    <g fill="none" stroke="#5F86B3" stroke-width="2">
+        <path d="M60 60h680v330H60z"/>
+    </g>
+    <g fill="#E8F1FB" opacity=".85">
+        <circle cx="400" cy="225" r="26"/>
+    </g>
+    <circle cx="400" cy="225" r="40" fill="none" stroke="#12BCEB" stroke-width="2" opacity=".6"/>
+</svg>

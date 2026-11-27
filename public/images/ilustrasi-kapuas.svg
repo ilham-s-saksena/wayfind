@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Ilustrasi Jembatan Kapuas">
+    <rect width="800" height="450" fill="#DCE9F7"/>
+    <circle cx="646" cy="92" r="38" fill="#F4F8FD"/>
+    <path d="M0 224l110-22 96 12 104-20 92 16 108-22 100 14 90-12 100 18v52H0z" fill="#B9CDE2"/>
+    <rect y="262" width="800" height="188" fill="#8FB2D1"/>
+    <rect y="262" width="800" height="10" fill="#7398BC"/>
+    <g stroke="#102B55" fill="none">
+        <path d="M24 252h752" stroke-width="9"/>
+        <path d="M168 252v-76M632 252v-76" stroke-width="11"/>
+        <path d="M24 252C150 152 292 156 400 178c110-22 248-26 376 74" stroke-width="4"/>
+        <path d="M120 252v-34M200 252v-56M280 252v-66M360 252v-72M440 252v-70M520 252v-64M600 252v-50M680 252v-30" stroke-width="2" opacity=".55"/>
+    </g>
+    <g fill="#102B55" opacity=".18">
+        <rect x="60" y="292" width="180" height="6"/>
+        <rect x="300" y="318" width="240" height="6"/>
+        <rect x="120" y="348" width="150" height="5"/>
+        <rect x="480" y="372" width="200" height="5"/>
+    </g>
+</svg>

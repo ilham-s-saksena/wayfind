@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(cd /home/ilham/IBOOT/wayfind && curl -s -o /dev/null -w \"vite:%{http_code}\\n\" http://127.0.0.1:5173/@vite/client; shell_tasks 2>/dev/null; ps aux | grep -E \"vite|node\" | grep -v grep | head -5)",
+      "Shell(curl -s http://127.0.0.1:5173/resources/js/Layouts/AuthenticatedLayout.vue)",
+      "Shell(cat:*)",
+      "Shell(cd /home/ilham/IBOOT/wayfind && rm -rf \"$COMMANDCODE_SCRATCHPAD/chrome-prof\" && google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars --user-data-dir=\"$COMMANDCODE_SCRATCHPAD/chrome-prof\" --window-size=1600,1100 --screenshot=\"$COMMANDCODE_SCRATCHPAD/dash6.png\" --virtual-time-budget=10000 \"http://127.0.0.1:8123/_ui-preview/dashboard?v=9\" >/dev/null 2>&1; ls -l \"$COMMANDCODE_SCRATCHPAD/dash6.png\")",
+      "Shell(cd /home/ilham/IBOOT/wayfind && python3 - <<'PY' p='resources/js/Pages/Dashboard.vue' s=open(p).read() s=s.replace(' </div>\\n </div>\\n </AuthenticatedLayout>',' </div>\\n </div>\\n </div>\\n </AuthenticatedLayout>') open(p,'w').write(s) PY tail -12 resources/js/Pages/Dashboard.vue)",
+      "Shell(timeout 180 npx vite build 2 >& 1)",
+      "Shell(cd /home/ilham/IBOOT/wayfind && rm -rf \"$COMMANDCODE_SCRATCHPAD/chrome-prof2\" && google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars --user-data-dir=\"$COMMANDCODE_SCRATCHPAD/chrome-prof2\" --window-size=1600,1100 --screenshot=\"$COMMANDCODE_SCRATCHPAD/dash7.png\" --virtual-time-budget=10000 \"http://127.0.0.1:8123/_ui-preview/dashboard?x=11\" >/dev/null 2>&1; google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars --user-data-dir=\"$COMMANDCODE_SCRATCHPAD/chrome-prof2\" --window-size=390,1000 --screenshot=\"$COMMANDCODE_SCRATCHPAD/dash-mob.png\" --virtual-time-budget=10000 \"http://127.0.0.1:8123/_ui-preview/dashboard?x=11\" >/dev/null 2>&1; echo ok)",
+      "Shell(cd /home/ilham/IBOOT/wayfind && google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars --user-data-dir=\"$COMMANDCODE_SCRATCHPAD/chrome-prof2\" --window-size=390,1000 --screenshot=\"$COMMANDCODE_SCRATCHPAD/login-mob.png\" --virtual-time-budget=9000 \"http://127.0.0.1:8123/login?m=3\" >/dev/null 2>&1; echo ok)",
+      "Shell(cd /home/ilham/IBOOT/wayfind && python3 - <<'PY' p='routes/web.php' s=open(p).read() s=s.replace(\"\"\" Route::get('/_ui-preview/dashboard', function () { return Inertia::render('Dashboard'); }); \"\"\",\"\") open(p,'w').write(s) PY grep -c \"_ui-preview\" routes/web.php || echo \"preview route removed\")",
+      "Shell(sed:*)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

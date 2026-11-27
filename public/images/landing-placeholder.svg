@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Placeholder foto TVRI Kalimantan Barat">
+  <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#153b70"/><stop offset="1" stop-color="#9bb8d5"/></linearGradient></defs>
+  <rect width="1200" height="700" fill="url(#a)"/>
+  <path d="M0 520 330 300l210 140 210-250 450 320v190H0z" fill="#102b55" opacity=".26"/>
+  <text x="600" y="350" fill="#fff" font-family="Arial,sans-serif" font-size="38" text-anchor="middle">Foto TVRI Kalimantan Barat</text>
+  <text x="600" y="400" fill="#e8f1fb" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">Aset resmi akan ditambahkan</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Ilustrasi kegiatan olahraga daerah">
+    <rect width="800" height="450" fill="#16834A"/>
+    <rect y="150" width="800" height="300" fill="#1B9A58"/>
+    <g fill="none" stroke="#EDF7F1" stroke-width="3" opacity=".75">
+        <ellipse cx="400" cy="300" rx="270" ry="108"/>
+        <path d="M400 192v216M130 300h540"/>
+        <path d="M232 232a210 210 0 0 1 336 0M232 368a210 210 0 0 0 336 0"/>
+    </g>
+    <circle cx="400" cy="300" r="54" fill="none" stroke="#EDF7F1" stroke-width="3" opacity=".75"/>
+    <g fill="#102B55" opacity=".85">
+        <circle cx="318" cy="262" r="13"/>
+        <path d="M300 322l18-48 22 8 14 40z"/>
+        <circle cx="486" cy="338" r="13"/>
+        <path d="M468 398l18-48 22 8 14 40z"/>
+    </g>
+    <rect x="0" y="0" width="800" height="16" fill="#102B55" opacity=".35"/>
+</svg>
