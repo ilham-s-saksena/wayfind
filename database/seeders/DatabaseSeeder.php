@@ -20,6 +20,8 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        // $this->call(WayfindSeeder::class);
+        $this->call(WayfindSeeder::class);
+        $this->call(LandingPageSeeder::class);
+        $this->call(InternshipSeeder::class);
     }
 }
