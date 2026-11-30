@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\BuildingController;
 use App\Http\Controllers\Admin\FloorController;
 use App\Http\Controllers\Admin\InternshipApplicationReviewController;
+use App\Http\Controllers\Admin\InternshipCertificateController;
 use App\Http\Controllers\Admin\InternshipCmsController;
 use App\Http\Controllers\Admin\InternshipDivisionController;
 use App\Http\Controllers\Admin\InternshipDocumentController;
@@ -18,7 +19,9 @@ use App\Http\Controllers\Admin\LandingCmsController;
 use App\Http\Controllers\Admin\PlaceController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InternshipApplicationController;
+use App\Http\Controllers\InternshipCertificateDownloadController;
 use App\Http\Controllers\InternshipController;
+use App\Http\Controllers\InternshipTrackingController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\ProfileController;
@@ -31,10 +34,19 @@ Route::get('/floors/{floor}/navigation', [MapController::class, 'navigation'])->
 
 Route::get('/magang', [InternshipController::class, 'index'])->name('internship.index');
 Route::get('/magang/pendaftaran/berhasil', [InternshipApplicationController::class, 'success'])->name('internship.apply.success');
+Route::get('/sertifikat/{certificate}/unduh', [InternshipCertificateDownloadController::class, 'download'])
+    ->name('internship.certificate.download');
+Route::get('/sertifikat/{certificate}/pratinjau', [InternshipCertificateDownloadController::class, 'preview'])
+    ->name('internship.certificate.preview');
+
 Route::get('/magang/{slug}/daftar', [InternshipApplicationController::class, 'create'])->name('internship.apply');
 Route::post('/magang/{slug}/daftar', [InternshipApplicationController::class, 'store'])
     ->middleware('throttle:6,10')
     ->name('internship.apply.store');
+Route::get('/magang/lacak/{token}', [InternshipTrackingController::class, 'show'])
+    ->middleware('throttle:30,1')
+    ->name('internship.track');
+
 Route::get('/magang/{slug}', [InternshipController::class, 'show'])->name('internship.show');
 
 Route::get('/dashboard', DashboardController::class)
@@ -84,6 +96,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::delete('/divisions/{division}', [InternshipDivisionController::class, 'destroy'])->name('divisions.destroy');
 
             Route::get('/participants', [InternshipCmsController::class, 'participants'])->name('participants');
+            Route::post('/participants/{participant}/certificate', [InternshipCertificateController::class, 'store'])->name('participants.certificate.store');
+            Route::post('/participants/{participant}/certificate/send', [InternshipCertificateController::class, 'send'])->name('participants.certificate.send');
+            Route::delete('/participants/{participant}/certificate', [InternshipCertificateController::class, 'destroy'])->name('participants.certificate.destroy');
+            Route::get('/certificates/{certificate}/preview', [InternshipCertificateDownloadController::class, 'preview'])->name('certificates.preview');
+            Route::get('/certificates/{certificate}/download', [InternshipCertificateDownloadController::class, 'download'])->name('certificates.download');
             Route::put('/participants/{participant}', [InternshipParticipantController::class, 'update'])->name('participants.update');
             Route::delete('/participants/{participant}', [InternshipParticipantController::class, 'destroy'])->name('participants.destroy');
 
