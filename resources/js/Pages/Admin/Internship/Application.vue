@@ -244,6 +244,9 @@ const canApprove = () => props.capacity === null || props.capacity.available > 0
                         ? `${application.fullName} akan dibuat sebagai peserta magang resmi di divisi ${application.division?.name} dan kuota terpakai.`
                         : `${application.fullName} akan ditandai ditolak. Tidak ada peserta yang dibuat dan kuota tidak terpakai.` }}
                 </p>
+                <p class="mb-0 mt-2 border-l-2 border-[#0759A5] bg-[#F4F8FD] px-3 py-2 text-xs leading-5 text-[#465A72]">
+                    Email pemberitahuan akan otomatis dikirim ke {{ application.email }} setelah keputusan disimpan.
+                </p>
                 <div class="mt-4 flex justify-end gap-2">
                     <button type="button" class="min-h-10 border border-[#CBD7E4] px-4 text-xs font-semibold text-[#53647A] hover:bg-[#F4F8FD]" @click="confirmAction = null">Batal</button>
                     <button

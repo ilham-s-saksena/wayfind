@@ -82,8 +82,17 @@ defineProps({
                             </ol>
                         </div>
 
+                        <div v-if="application.trackingUrl" class="mt-4 border border-[#D5E3F1] bg-[#F4F8FD] px-4 py-3">
+                            <p class="m-0 text-[11px] font-semibold uppercase tracking-widest text-[#0759A5]">Tautan pelacakan pribadi</p>
+                            <p class="m-0 mt-1 break-all text-xs leading-5 text-[#465A72]">{{ application.trackingUrl }}</p>
+                            <p class="m-0 mt-1 text-[11px] text-[#718096]">Simpan tautan ini. Tautan juga dikirim ke email Anda.</p>
+                        </div>
+
                         <div class="mt-5 flex flex-wrap gap-2 border-t border-[#DCE3EC] pt-4">
-                            <Link href="/magang" class="inline-flex min-h-11 items-center gap-2 bg-[#0759A5] px-4 text-sm font-semibold text-white hover:bg-[#102B55]">
+                            <a v-if="application.trackingUrl" :href="application.trackingUrl" class="inline-flex min-h-11 items-center gap-2 bg-[#0759A5] px-4 text-sm font-semibold text-white hover:bg-[#102B55]">
+                                Lacak status pengajuan
+                            </a>
+                            <Link href="/magang" class="inline-flex min-h-11 items-center gap-2 border border-[#CBD7E4] px-4 text-sm font-semibold text-[#0759A5] hover:bg-[#F4F8FD]">
                                 Kembali ke portal magang
                             </Link>
                             <Link href="/" class="inline-flex min-h-11 items-center gap-2 border border-[#CBD7E4] px-4 text-sm font-semibold text-[#0759A5] hover:bg-[#F4F8FD]">
