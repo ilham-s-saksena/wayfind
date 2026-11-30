@@ -23,17 +23,22 @@ class InternshipApplicationService
     /**
      * Create the application plus its documents in one transaction.
      *
+     * Returns the application together with the raw tracking token, which is the
+     * only moment the usable token exists. Controllers must email it, never store it.
+     *
      * @param  array<string, mixed>  $data
      * @param  array<string, UploadedFile|null>  $documents
+     * @return array{application: InternshipApplication, trackingToken: string}
      */
-    public function create(InternshipDivision $division, array $data, array $documents): InternshipApplication
+    public function create(InternshipDivision $division, array $data, array $documents): array
     {
-        return DB::transaction(function () use ($division, $data, $documents): InternshipApplication {
+        return DB::transaction(function () use ($division, $data, $documents): array {
             $application = InternshipApplication::create([
                 ...$data,
                 'internship_division_id' => $division->id,
                 'application_number' => $this->nextApplicationNumber(),
                 'status' => InternshipApplication::STATUS_PENDING,
+                'status_updated_at' => now(),
             ]);
 
             foreach ($documents as $type => $file) {
@@ -44,7 +49,12 @@ class InternshipApplicationService
                 $this->storeDocument($application, $type, $file);
             }
 
-            return $application;
+            $trackingToken = app(TrackingToken::class)->issue($application);
+
+            return [
+                'application' => $application,
+                'trackingToken' => $trackingToken,
+            ];
         });
     }
 

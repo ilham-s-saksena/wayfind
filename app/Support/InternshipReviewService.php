@@ -31,6 +31,7 @@ class InternshipReviewService
 
             $application->update([
                 'status' => InternshipApplication::STATUS_UNDER_REVIEW,
+                'status_updated_at' => now(),
                 'reviewed_by' => $reviewer->id,
                 'reviewed_at' => now(),
                 'admin_notes' => $notes ?? $application->admin_notes,
@@ -79,6 +80,7 @@ class InternshipReviewService
 
             $application->update([
                 'status' => InternshipApplication::STATUS_APPROVED,
+                'status_updated_at' => now(),
                 'reviewed_by' => $reviewer->id,
                 'reviewed_at' => now(),
                 'admin_notes' => $notes ?? $application->admin_notes,
@@ -117,6 +119,7 @@ class InternshipReviewService
 
             $application->update([
                 'status' => InternshipApplication::STATUS_REJECTED,
+                'status_updated_at' => now(),
                 'reviewed_by' => $reviewer->id,
                 'reviewed_at' => now(),
                 'admin_notes' => $notes ?? $application->admin_notes,

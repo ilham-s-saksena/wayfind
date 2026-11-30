@@ -5,6 +5,7 @@ namespace App\Models\Internship;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class InternshipParticipant extends Model
 {
@@ -48,6 +49,11 @@ class InternshipParticipant extends Model
     public function application(): BelongsTo
     {
         return $this->belongsTo(InternshipApplication::class, 'internship_application_id');
+    }
+
+    public function certificate(): HasOne
+    {
+        return $this->hasOne(InternshipCertificate::class);
     }
 
     /**

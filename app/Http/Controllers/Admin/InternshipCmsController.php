@@ -8,6 +8,7 @@ use App\Models\Internship\InternshipDivision;
 use App\Models\Internship\InternshipParticipant;
 use App\Models\Landing\LandingSection;
 use App\Support\InternshipAvailability;
+use App\Support\InternshipCertificateService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -215,7 +216,7 @@ class InternshipCmsController extends Controller
             'status' => (string) $request->query('status', ''),
         ];
 
-        $query = InternshipParticipant::query()->with('division:id,name');
+        $query = InternshipParticipant::query()->with(['division:id,name', 'certificate.scores']);
 
         if ($filters['search'] !== '') {
             $search = $filters['search'];
@@ -253,6 +254,24 @@ class InternshipCmsController extends Controller
                 'statusLabel' => InternshipParticipant::statusLabel($participant->status),
                 'photoPath' => $participant->photo_path,
                 'applicationId' => $participant->internship_application_id,
+                'certificate' => $participant->certificate ? [
+                    'id' => $participant->certificate->id,
+                    'number' => $participant->certificate->certificate_number,
+                    'previewUrl' => route('admin.internship.certificates.preview', $participant->certificate->id),
+                    'downloadUrl' => route('admin.internship.certificates.download', $participant->certificate->id),
+                    'finalScore' => (float) $participant->certificate->final_score,
+                    'predicate' => $participant->certificate->predicate,
+                    'issuedDate' => $participant->certificate->issued_date?->locale('id')->translatedFormat('j M Y'),
+                    'sendCount' => $participant->certificate->send_count,
+                    'lastSentAt' => $participant->certificate->last_sent_at?->locale('id')->translatedFormat('j M Y, H.i'),
+                    'evaluatorName' => $participant->certificate->evaluator_name,
+                    'achievements' => $participant->certificate->achievements,
+                    'remarks' => $participant->certificate->remarks,
+                    'scores' => $participant->certificate->scores->map(fn ($score): array => [
+                        'criteria' => $score->criteria,
+                        'score' => $score->score,
+                    ])->all(),
+                ] : null,
                 'isActive' => $participant->status === InternshipParticipant::STATUS_ACTIVE
                     && $participant->start_date?->lte(now())
                     && $participant->end_date?->gte(now()),
@@ -263,6 +282,7 @@ class InternshipCmsController extends Controller
                 'value' => $status,
                 'label' => InternshipParticipant::statusLabel($status),
             ])->all(),
+            'criteria' => InternshipCertificateService::defaultCriteria(),
         ]);
     }
 

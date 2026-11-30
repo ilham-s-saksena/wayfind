@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Internship\InternshipApplication;
 use App\Models\Internship\InternshipDivision;
+use App\Services\Email\InternshipEmailNotifier;
 use App\Support\InternshipApplicationService;
 use App\Support\InternshipAvailability;
 use App\Support\InternshipContent;
+use App\Support\TrackingToken;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -40,8 +42,14 @@ class InternshipApplicationController extends Controller
         ]);
     }
 
-    public function store(string $slug, Request $request, InternshipAvailability $availability, InternshipApplicationService $service): RedirectResponse
-    {
+    public function store(
+        string $slug,
+        Request $request,
+        InternshipAvailability $availability,
+        InternshipApplicationService $service,
+        TrackingToken $tokens,
+        InternshipEmailNotifier $notifier,
+    ): RedirectResponse {
         $division = InternshipDivision::query()->where('slug', $slug)->with('documentRequirements')->firstOrFail();
 
         if (! $availability->isAccepting($division)) {
@@ -107,7 +115,7 @@ class InternshipApplicationController extends Controller
             ]);
         }
 
-        $application = $service->create(
+        $result = $service->create(
             $division,
             [
                 'full_name' => $validated['full_name'],
@@ -129,9 +137,17 @@ class InternshipApplicationController extends Controller
             $request->file('documents') ?? [],
         );
 
+        $application = $result['application'];
+        $trackingToken = $result['trackingToken'];
+
         if ($request->hasFile('photo')) {
             $service->storeDocument($application, 'foto', $request->file('photo'));
         }
+
+        // Email is queued after the transaction commits, so a transport outage can
+        // never fail an application that was already recorded successfully.
+        $trackingUrl = $tokens->url($trackingToken);
+        $notifier->submitted($application, $trackingUrl);
 
         return redirect()
             ->route('internship.apply.success')
@@ -142,6 +158,7 @@ class InternshipApplicationController extends Controller
                 'submittedAt' => $application->created_at?->locale('id')->translatedFormat('j F Y, H.i').' WIB',
                 'status' => InternshipApplication::STATUS_PENDING,
                 'email' => $application->email,
+                'trackingUrl' => $trackingUrl,
             ])
             ->with('success', 'Pengajuan magang berhasil dikirim.');
     }
